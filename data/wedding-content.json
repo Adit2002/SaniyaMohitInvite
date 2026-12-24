@@ -1,0 +1,139 @@
+{
+  "couple": {
+    "first": "Saniya",
+    "second": "Mohit"
+  },
+  "families": {
+    "first": {
+      "grandparents": "Late Dr.\u00a0Gopalji & Late Manorama Dubey",
+      "parents": "Shri Ajay & Smt. Priyanka Dubey",
+      "city": "Indore (M.P.)"
+    },
+    "second": {
+      "grandparents": "Shri Maheshchandraji & Smt. Laxmidevi Sharma",
+      "parents": "Shri Ashokji & Smt. Sunita Sharma",
+      "city": "Mandsaur (M.P.)"
+    }
+  },
+  "shlok": ["वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।", "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥"],
+  "gallery": ["/images/moment-1.jpg", "/images/moment-2.jpg", "/images/moment-3.jpg"],
+  "wedding": {
+    "date": "2027-02-02T11:30:00+05:30",
+    "venue": "Harsh Vilas Palace, behind Railway Station, Mandsaur",
+    "kicker": "Together with their families"
+  },
+  "music": {
+    "src": "/music/wedding-song.mp3",
+    "title": "Background music (placeholder: replace public/music/wedding-song.mp3)"
+  },
+  "art": {
+    "cover": { "src": "/images/page.jpg", "size": [675, 1200], "centerX": 37, "centerY": 42, "width": 62 },
+    "blessing": { "src": "/images/ganesh-pujan.jpg", "size": [736, 1308], "centerY": 53, "width": 66 },
+    "paper": { "centerY": 50, "width": 80 },
+    "moments": {
+      "src": "/images/moments-frame.webp",
+      "size": [712, 1062],
+      "window": [264, 303, 373, 503],
+      "soft": true,
+      "centerY": 50,
+      "width": 100
+    },
+    "closing": { "src": "/images/hero.jpg", "size": [736, 1308], "crop": [9, 149, 717, 1011], "centerY": 41 }
+  },
+  "events": [
+    {
+      "id": "mata-pujan",
+      "name": "Mata Pujan",
+      "date": "Saturday, 30 January 2027",
+      "time": "10:30 AM",
+      "venue": "At our residence",
+      "map": false,
+      "desc": "Seeking the blessings of Mata Rani.",
+      "tag": "Blessings",
+      "color": "#b23a48",
+      "dark": false,
+      "art": { "src": "/images/mata-pujan.jpg", "size": [736, 1308], "centerX": 46, "centerY": 44 }
+    },
+    {
+      "id": "mehendi",
+      "name": "Mehendi",
+      "time": "Date & time to be announced",
+      "map": false,
+      "desc": "Henna, music and laughter.",
+      "tag": "Henna",
+      "color": "#6b8e5a",
+      "dark": false,
+      "art": { "src": "/images/mehendi.jpg", "size": [736, 1308], "centerY": 47 }
+    },
+    {
+      "id": "ganesh-pujan",
+      "name": "Ganesh Pujan",
+      "date": "Monday, 1 February 2027",
+      "schedule": [
+        ["Ganesh Pujan", "10:30 AM"],
+        ["Mandap", "11:00 AM"],
+        ["Mamera", "11:30 AM"]
+      ],
+      "venue": "Harsh Vilas Palace, Mandsaur",
+      "address": "Behind Railway Station",
+      "tag": "Shubh Aarambh",
+      "color": "#d9772b",
+      "dark": false,
+      "art": { "src": "/images/ganesh-pujan.jpg", "size": [736, 1308], "centerY": 49, "width": 64 }
+    },
+    {
+      "id": "haldi",
+      "name": "Haldi Ceremony",
+      "date": "Monday, 1 February 2027",
+      "time": "12:00 Noon",
+      "venue": "Harsh Vilas Palace, Mandsaur",
+      "address": "Behind Railway Station",
+      "desc": "Turmeric, laughter and folk songs.",
+      "tag": "Turmeric",
+      "color": "#d4af37",
+      "dark": false,
+      "art": { "src": "/images/haldi.jpg", "size": [736, 1037], "centerY": 44, "width": 82 }
+    },
+    {
+      "id": "sangeet",
+      "name": "DJ Night",
+      "date": "Monday, 1 February 2027",
+      "time": "7:00 PM",
+      "venue": "Harsh Vilas Palace, Mandsaur",
+      "address": "Behind Railway Station",
+      "desc": "Performances, dance-offs and music under the stars.",
+      "tag": "Beats",
+      "color": "#c9a24a",
+      "dark": true,
+      "art": { "src": "/images/dj.jpg", "size": [736, 1307], "centerY": 41 }
+    },
+    {
+      "id": "varmala",
+      "name": "Varmala & Phere",
+      "date": "Tuesday, 2 February 2027",
+      "schedule": [
+        ["Baraat Swagat", "10:30 AM"],
+        ["Shubh Lagna", "11:30 AM"]
+      ],
+      "venue": "Harsh Vilas Palace, Mandsaur",
+      "address": "Behind Railway Station",
+      "tag": "Vows",
+      "color": "#b85b63",
+      "dark": false,
+      "art": { "src": "/images/varmala.jpg", "size": [675, 1200], "centerY": 37 }
+    },
+    {
+      "id": "reception",
+      "name": "Grand Reception",
+      "date": "Tuesday, 2 February 2027",
+      "time": "6:00 PM onwards",
+      "venue": "Harsh Vilas Palace, Mandsaur",
+      "address": "Behind Railway Station",
+      "desc": "Ashirwad Samaroh and dinner.",
+      "tag": "Reception",
+      "color": "#9c6b3c",
+      "dark": true,
+      "art": { "src": "/images/reception.jpg", "size": [736, 1308], "centerY": 41 }
+    }
+  ]
+}
