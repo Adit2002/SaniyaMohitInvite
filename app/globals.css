@@ -1,0 +1,879 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #b8892f;
+  --ink: #5a2a1c;
+  --paper: #fbf3e2;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #4a3728, #1c140f 75%) fixed;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Book ---------- */
+.stage {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+.book {
+  --w: min(100vw, 60vh);
+  --w: min(100vw, 60dvh);
+  position: relative;
+  width: var(--w);
+  height: min(100dvh, calc(var(--w) * 1.95));
+  container-type: size;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.sheet.is-under {
+  visibility: visible;
+  z-index: 1;
+}
+
+.sheet.is-leaf {
+  visibility: visible;
+  z-index: 3;
+}
+
+.sheet-inner {
+  position: absolute;
+  inset: 0;
+}
+
+.art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+}
+
+.art img {
+  position: absolute;
+  max-width: none;
+}
+
+.sheet-inner.is-shown .art {
+  animation: breathe 14s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to { scale: 1.06; }
+}
+
+/* ---------- Page curl ---------- */
+.cast-shadow,
+.flap-wrap,
+.flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cast-shadow {
+  display: none;
+  z-index: 2;
+  background: linear-gradient(
+    var(--angle),
+    transparent var(--fold),
+    rgba(45, 22, 8, 0.5) var(--fold),
+    transparent calc(var(--fold) + 18cqw)
+  );
+}
+
+.flap-wrap {
+  z-index: 4;
+  filter: drop-shadow(0 0 4cqw rgba(45, 22, 8, 0.45));
+}
+
+.flap {
+  display: none;
+  overflow: hidden;
+  background: var(--paper);
+  transform-origin: 0 0;
+}
+
+/* faint print showing through the back of the paper */
+.flap .art {
+  opacity: 0.14;
+}
+
+.flap-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--angle),
+    rgba(120, 82, 40, 0.45) var(--fold),
+    rgba(255, 255, 255, 0.9) calc(var(--fold) + 4cqw),
+    rgba(236, 220, 190, 0.35) calc(var(--fold) + 16cqw),
+    rgba(150, 115, 70, 0.35) calc(var(--fold) + 70cqw)
+  );
+}
+
+/* ---------- Writing on the artwork ---------- */
+.copy {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 0 2cqw rgba(255, 249, 235, 0.95), 0 0 5cqw rgba(255, 249, 235, 0.85);
+}
+
+.copy h1,
+.copy h2 {
+  margin: 0;
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: color-mix(in srgb, var(--c, #a0522d) 55%, #4a1509);
+}
+
+.copy h1,
+.copy h2,
+.copy p {
+  text-wrap: balance;
+}
+
+.copy p {
+  margin: 0;
+}
+
+.names {
+  font-size: 19cqw;
+  line-height: 1.05;
+}
+
+.names em {
+  display: block;
+  font-size: 0.55em;
+  font-style: normal;
+  color: var(--gold);
+}
+
+/* the opening page holds more lines and shares the page with the gazebo */
+.names.compact {
+  margin-top: 2.5cqw;
+  font-size: 15cqw;
+}
+
+.title {
+  font-size: 13cqw;
+  line-height: 1.15;
+  padding: 0.5cqw 0;
+}
+
+.kicker {
+  font-size: 3.1cqw;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.kicker.tight {
+  letter-spacing: 0.1em;
+}
+
+.copy .next {
+  margin-top: 3cqw;
+}
+
+.sanskrit {
+  font-size: 4.2cqw;
+}
+
+.shlok {
+  margin-bottom: 2cqw !important;
+  font-size: 3.7cqw;
+  line-height: 1.6;
+}
+
+.shlok span {
+  display: block;
+}
+
+.small {
+  font-size: 3.7cqw;
+}
+
+.copy .person {
+  font-size: 10cqw;
+  line-height: 1.2;
+}
+
+.person em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.parents {
+  font-size: 3.3cqw;
+  font-style: italic;
+}
+
+.parents span {
+  display: block;
+}
+
+.day {
+  font-size: 4.6cqw;
+  letter-spacing: 0.02em;
+}
+
+.slot {
+  font-size: 5cqw;
+}
+
+.amp {
+  font-size: 5cqw;
+  color: var(--gold);
+}
+
+.lead {
+  font-size: 5.6cqw;
+  letter-spacing: 0.04em;
+}
+
+.venue {
+  font-size: 4.6cqw;
+  font-style: italic;
+}
+
+.copy .desc {
+  margin-top: 2cqw;
+  font-size: 4.6cqw;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 6cqw;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  width: 16cqw;
+  height: 1px;
+  background: var(--gold);
+}
+
+.divider span {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  margin: 0 2cqw;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.is-dark .copy {
+  color: #fff6e2;
+  text-shadow: 0 0.3cqw 1.5cqw rgba(0, 0, 0, 0.8);
+}
+
+.is-dark .copy h2 {
+  color: #f6d98f;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  margin-top: 3cqw;
+}
+
+.cd {
+  position: relative;
+  min-width: 13cqw;
+  padding: 0 1cqw;
+}
+
+.cd + .cd {
+  border-left: 1px solid rgba(184, 137, 47, 0.55);
+}
+
+.cd b {
+  display: block;
+  font-size: 7.5cqw;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cd small {
+  display: block;
+  font-size: 2.6cqw;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons on the pages ---------- */
+.pill {
+  display: inline-block;
+  margin-top: 2.5cqw;
+  padding: 1.6cqw 4.5cqw;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(255, 251, 241, 0.85);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 3.8cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.is-dark .pill {
+  background: rgba(20, 14, 10, 0.45);
+  color: #f6d98f;
+}
+
+/* ---------- Plain paper pages ---------- */
+.paper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(160deg, #fbf3e2, #f6e7d2);
+}
+
+.paper::before,
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 3.5cqw;
+  border: 1px solid rgba(184, 137, 47, 0.7);
+  border-radius: 46cqw 46cqw 3cqw 3cqw;
+}
+
+.paper::after {
+  inset: 5.5cqw;
+  border-color: rgba(184, 137, 47, 0.3);
+}
+
+/* ---------- Scratch card ---------- */
+.heart {
+  position: relative;
+  width: 64cqw;
+  aspect-ratio: 1;
+  margin: 1cqw auto;
+}
+
+.heart svg,
+.heart canvas,
+.heart-date {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heart svg path {
+  fill: #fffaf0;
+  stroke: var(--gold);
+}
+
+.heart-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 6cqw;
+}
+
+.heart-date small {
+  font-size: 3.4cqw;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.heart-date b {
+  font-size: 17cqw;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.heart-date span {
+  font-size: 5cqw;
+}
+
+.heart canvas {
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 1s;
+}
+
+.heart.is-revealed canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Photos ---------- */
+/* the frame artwork at full page width; a blurred copy behind it fills the rest */
+.art.is-soft img {
+  filter: blur(14px);
+}
+
+.art.is-soft::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(240, 222, 194, 0.6);
+}
+
+.gallery {
+  position: relative;
+  width: 100cqw;
+}
+
+.gallery-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+}
+
+.slides {
+  position: absolute;
+  /* keeps the slides' own stacking below the frame's flowers and butterfly */
+  isolation: isolate;
+  overflow: hidden;
+  background: #efe0c6;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide.is-previous {
+  z-index: 1;
+  opacity: 1;
+}
+
+.slide.is-active {
+  z-index: 2;
+  opacity: 1;
+}
+
+/* the outgoing photo keeps its zoom, so it does not jump during the change */
+.slide.is-active img,
+.slide.is-previous img {
+  transform-origin: 50% 40%;
+  animation: drift 6s ease-out forwards;
+}
+
+@keyframes drift {
+  to { scale: 1.07; }
+}
+
+.slide.bloom.is-active { animation: bloom 1.6s ease both; }
+.slide.iris.is-active { animation: iris 1.6s ease-in-out both; }
+.slide.veil.is-active { animation: veil 1.6s ease-in-out both; }
+
+@keyframes bloom {
+  from { opacity: 0; scale: 1.18; filter: blur(8px) brightness(1.5); }
+}
+
+@keyframes iris {
+  from { clip-path: circle(0% at 50% 45%); }
+  to { clip-path: circle(100% at 50% 45%); }
+}
+
+@keyframes veil {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* a glint of light across the photo at each change */
+.sheen {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 240, 190, 0.5) 50%, transparent 60%);
+  pointer-events: none;
+  translate: -100% 0;
+  animation: sheen 1.8s 0.5s ease-in-out;
+}
+
+@keyframes sheen {
+  to { translate: 100% 0; }
+}
+
+/* written on the polaroid, between the tulips and the butterfly */
+.gallery-caption {
+  position: absolute;
+  z-index: 2;
+  top: 81.5%;
+  left: 63%;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+
+.gallery-caption .title {
+  font-size: 7.4cqw;
+  white-space: nowrap;
+}
+
+.gallery-nav {
+  position: absolute;
+  z-index: 2;
+  top: 90.5%;
+  left: 63%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+}
+
+.gallery-nav button {
+  padding: 0 1cqw;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 7cqw;
+  cursor: pointer;
+}
+
+.gallery-nav .gem {
+  width: 2.2cqw;
+  height: 2.2cqw;
+  margin: 0 1cqw;
+  padding: 0;
+  border: 1px solid var(--gold);
+  rotate: 45deg;
+  transition: background 0.4s, scale 0.4s;
+}
+
+.gallery-nav .gem[aria-current='true'] {
+  background: #6e1626;
+  scale: 1.3;
+}
+
+/* ---------- Blessings ---------- */
+.blessing .butterfly {
+  position: absolute;
+  bottom: 0;
+  left: 45%;
+  font-size: 7cqw;
+  pointer-events: none;
+  animation: flutter 3.2s ease-out forwards;
+}
+
+@keyframes flutter {
+  50% { transform: translate(calc(var(--drift) * -0.5), -40cqh) rotate(-15deg); }
+  to { transform: translate(var(--drift), -90cqh) rotate(20deg); opacity: 0; }
+}
+
+/* ---------- Opening doors ---------- */
+.intro,
+.doors {
+  position: absolute;
+  inset: 0;
+}
+
+.intro {
+  z-index: 10;
+  overflow: hidden;
+}
+
+.doors {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  cursor: pointer;
+  perspective: 300cqw;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  /* carved lattice over deep green */
+  background:
+    radial-gradient(circle at 50% 50%, transparent 1.7cqw, rgba(243, 212, 136, 0.13) 1.85cqw, transparent 2.1cqw)
+      0 0 / 6cqw 6cqw,
+    radial-gradient(circle at 0 0, transparent 1.7cqw, rgba(243, 212, 136, 0.13) 1.85cqw, transparent 2.1cqw)
+      3cqw 3cqw / 6cqw 6cqw,
+    linear-gradient(100deg, #24463a, #3d6552 55%, #203d33);
+  box-shadow: inset 0 0 12cqw rgba(5, 20, 14, 0.65);
+  transition: transform 2s cubic-bezier(0.6, 0.05, 0.3, 1) 0.2s;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: left;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: right;
+}
+
+.door-art {
+  position: absolute;
+  inset: 0;
+}
+
+.door-right .door-art {
+  transform: scaleX(-1);
+}
+
+/* gilded frame: outer beading and an inner carved panel */
+.door-art::before,
+.door-art::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.door-art::before {
+  inset: 1.2cqw 0 1.2cqw 1.2cqw;
+  border: 0.6cqw solid #d9ae55;
+  border-right: 0;
+  box-shadow:
+    inset 0 0 0 0.6cqw #24463a,
+    inset 0 0 0 0.85cqw #f3d488;
+}
+
+.door-art::after {
+  inset: 5.6cqw 2.2cqw 5.6cqw 5.6cqw;
+  border: 1px solid rgba(243, 212, 136, 0.7);
+  outline: 1px solid rgba(243, 212, 136, 0.35);
+  outline-offset: 0.9cqw;
+}
+
+/* brass edge where the two doors meet */
+.door::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.1cqw;
+  background: linear-gradient(90deg, #7a5310, #ffe9a8 45%, #a97c28);
+}
+
+.door-left::after { right: 0; }
+.door-right::after { left: 0; }
+
+.studs {
+  position: absolute;
+  top: 7cqw;
+  bottom: 7cqw;
+  left: 2.6cqw;
+  width: 2.2cqw;
+  background: radial-gradient(circle at 35% 30%, #fff3c4 0, #c99a3c 0.6cqw, #5d3f0c 1cqw, transparent 1.1cqw)
+    top / 2.2cqw 7cqw repeat-y;
+}
+
+.door-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.door-art svg {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 0.5cqw 0.5cqw rgba(5, 20, 14, 0.55));
+}
+
+.toran {
+  top: 0;
+  left: 0;
+  width: 50cqw;
+}
+
+.crown {
+  z-index: 1;
+  top: 18cqw;
+  left: 0;
+  width: 50cqw;
+}
+
+.mandala {
+  top: 50%;
+  right: 0;
+  width: 37cqw;
+  translate: 0 -50%;
+}
+
+.knocker {
+  top: calc(50% + 34cqw);
+  right: 7cqw;
+  width: 10cqw;
+}
+
+.lotus {
+  bottom: 6.5cqw;
+  left: 0;
+  width: 50cqw;
+}
+
+.seal {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 42cqw;
+  height: 42cqw;
+  border: 0.8cqw solid #c99a3c;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 55%, #f4e2bd);
+  box-shadow:
+    inset 0 0 0 1.4cqw #fff8ea,
+    inset 0 0 0 1.7cqw #c99a3c,
+    0 0 0 0.9cqw #6e1626,
+    0 0 0 1.5cqw #f3d488,
+    0 2cqw 7cqw rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.seal b {
+  font-family: var(--font-script);
+  font-size: 10cqw;
+  font-weight: 400;
+}
+
+.seal small {
+  font-size: 2.9cqw;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@keyframes pulse {
+  50% { scale: 1.05; }
+}
+
+.is-opening .door-left { transform: rotateY(-100deg); }
+.is-opening .door-right { transform: rotateY(100deg); }
+.is-opening .seal { opacity: 0; animation: none; }
+.is-opening .doors { pointer-events: none; }
+
+/* ---------- Petals and sparkles ---------- */
+.petals,
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals i {
+  position: absolute;
+  top: -6cqh;
+  width: var(--size);
+  height: calc(var(--size) * 1.5);
+  border-radius: 100% 0 100% 0;
+  background: color-mix(in srgb, var(--c, #e58aa0) 70%, #ffd9de);
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translate3d(var(--drift), 114cqh, 0) rotate(520deg) rotateY(360deg); }
+}
+
+.sparkles i {
+  position: absolute;
+  width: calc(var(--size) * 0.5);
+  height: calc(var(--size) * 0.5);
+  border-radius: 50%;
+  background: #ffeab0;
+  box-shadow: 0 0 2cqw 0.5cqw rgba(255, 220, 140, 0.7);
+  animation: twinkle ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.05; scale: 0.5; }
+  to { opacity: 1; scale: 1.2; }
+}
+
+/* ---------- Controls ---------- */
+.music {
+  position: fixed;
+  z-index: 20;
+  top: 10px;
+  right: 10px;
+}
+
+.music-btn {
+  padding: 5px 12px;
+  border: 1px solid rgba(212, 175, 55, 0.8);
+  border-radius: 999px;
+  background: rgba(35, 22, 14, 0.6);
+  color: #fff3da;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid #f6d98f;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .petals,
+  .sparkles i,
+  .slide,
+  .slide img,
+  .sheen {
+    animation: none !important;
+  }
+
+  .petals {
+    display: none;
+  }
+}
