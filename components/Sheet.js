@@ -12,7 +12,7 @@ const EASE = [0.22, 1, 0.36, 1];
 const group = {
   hidden: { transition: { duration: 0 } },
   shown: (instant) => ({
-    transition: instant ? {} : { delayChildren: 1.1, staggerChildren: 0.25 },
+    transition: instant ? {} : { delayChildren: 0.2, staggerChildren: 0.1 },
   }),
 };
 
@@ -22,7 +22,7 @@ const rise = {
     opacity: 1,
     y: 0,
     filter: 'blur(0px)',
-    transition: { duration: instant ? 0 : 1.2, ease: EASE },
+    transition: { duration: instant ? 0 : 0.8, ease: EASE },
   }),
 };
 
@@ -32,13 +32,13 @@ const write = {
   shown: (instant) => ({
     opacity: 1,
     clipPath: 'inset(-30% -10% -30% -10%)',
-    transition: { duration: instant ? 0 : 1.8, ease: 'easeInOut' },
+    transition: { duration: instant ? 0 : 1.1, ease: 'easeInOut' },
   }),
 };
 
 const draw = {
   hidden: { opacity: 0, scaleX: 0, transition: { duration: 0 } },
-  shown: (instant) => ({ opacity: 1, scaleX: 1, transition: { duration: instant ? 0 : 1.4, ease: EASE } }),
+  shown: (instant) => ({ opacity: 1, scaleX: 1, transition: { duration: instant ? 0 : 0.6, ease: EASE } }),
 };
 
 export const Line = ({ as = 'p', ...props }) => {

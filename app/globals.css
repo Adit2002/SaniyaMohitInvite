@@ -408,19 +408,19 @@ body {
 }
 
 .heart-date small {
-  font-size: 3.4cqw;
+  font-size: 4cqw;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .heart-date b {
-  font-size: 17cqw;
+  font-size: 20cqw;
   line-height: 1;
   font-variant-numeric: lining-nums;
 }
 
 .heart-date span {
-  font-size: 5cqw;
+  font-size: 5.8cqw;
 }
 
 .heart canvas {

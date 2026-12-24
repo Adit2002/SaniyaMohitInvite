@@ -9,7 +9,7 @@ import Sheet from './Sheet';
 import buildPages from './pages';
 import { curl } from './curl';
 
-const TURN_SECONDS = 2.4;
+const TURN_SECONDS = 1.7;
 
 export default function Book({ content }) {
   const [index, setIndex] = useState(0);
@@ -71,7 +71,7 @@ export default function Book({ content }) {
     paint(start);
     const controls = animate(start, 1 - start, {
       duration: reduced ? 0.6 : TURN_SECONDS,
-      ease: [0.45, 0.05, 0.35, 1],
+      ease: [0.4, 0, 0.2, 1],
       onUpdate: paint,
       onComplete: () => {
         current.current = turn.to;
@@ -88,7 +88,7 @@ export default function Book({ content }) {
     };
   }, [turn, reduced]);
 
-  // Pages turn by scrolling only: wheel or trackpad, a vertical finger swipe, or the scroll keys
+  // Pages turn by wheel, a vertical finger swipe, the scroll keys, or a tap on a page edge.
   useEffect(() => {
     const step = (delta) => go(current.current + delta);
 
@@ -115,7 +115,7 @@ export default function Book({ content }) {
       step(Math.sign(e.deltaY));
     };
 
-    // Touch screens scroll with a finger; mouse clicks and drags do nothing
+    // Touch screens scroll with a finger; scratch cards keep their own pointer input.
     let origin = null;
     const onDown = (e) => {
       origin = e.pointerType === 'mouse' || e.target.closest('canvas') ? null : [e.clientX, e.clientY];
@@ -141,11 +141,19 @@ export default function Book({ content }) {
     };
   }, [go]);
 
+  const onBookClick = (e) => {
+    if (e.target.closest?.('a, button, canvas, [role="button"]')) return;
+    const { left, width } = bookRef.current.getBoundingClientRect();
+    const x = e.clientX - left;
+    if (x >= width * 0.75) go(current.current + 1);
+    else if (x <= width * 0.25) go(current.current - 1);
+  };
+
   const active = turn ? turn.to : index;
 
   return (
     <main className="stage">
-      <div className="book" ref={bookRef}>
+      <div className="book" ref={bookRef} onClick={onBookClick}>
         {pages.map((page, i) => (
           <section
             key={page.id}
