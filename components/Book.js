@@ -43,20 +43,23 @@ export default function Book({ content }) {
   const leaf = turn ? (turn.forward ? turn.from : turn.to) : index;
   const under = turn ? (turn.forward ? turn.to : turn.from) : null;
 
+  // The leaf is the sheet of paper that moves: the old page going forward, the returning page going back
   useLayoutEffect(() => {
     if (!turn) return undefined;
     const leafEl = leafRef.current;
+    const overlayEls = [shadowRef.current, flapRef.current];
+    const { clientWidth, clientHeight } = bookRef.current;
 
     const paint = (progress) => {
       if (reduced) {
         leafEl.style.opacity = 1 - progress;
         return;
       }
-      const { clientWidth, clientHeight } = bookRef.current;
       const shape = curl(progress, clientWidth, clientHeight);
       leafEl.style.clipPath = shape ? shape.flat : '';
-      for (const el of [shadowRef.current, flapRef.current]) {
-        el.style.display = shape ? 'block' : 'none';
+      for (const el of overlayEls) {
+        const display = shape ? 'block' : 'none';
+        if (el.style.display !== display) el.style.display = display;
         if (!shape) continue;
         el.style.setProperty('--angle', shape.angle);
         el.style.setProperty('--fold', `${shape.fold}px`);
@@ -109,7 +112,7 @@ export default function Book({ content }) {
       clearTimeout(quiet);
       quiet = setTimeout(() => {
         locked = false;
-      }, 220);
+      }, 500);
       if (locked || Math.abs(e.deltaY) < 8) return;
       locked = true;
       step(Math.sign(e.deltaY));

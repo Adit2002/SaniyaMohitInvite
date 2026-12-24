@@ -58,6 +58,7 @@ body {
 .sheet.is-leaf {
   visibility: visible;
   z-index: 3;
+  will-change: clip-path, opacity;
 }
 
 .sheet-inner {
@@ -110,7 +111,6 @@ body {
 
 .flap-wrap {
   z-index: 4;
-  filter: drop-shadow(0 0 4cqw rgba(45, 22, 8, 0.45));
 }
 
 .flap {
@@ -118,6 +118,7 @@ body {
   overflow: hidden;
   background: var(--paper);
   transform-origin: 0 0;
+  will-change: clip-path, transform;
 }
 
 /* faint print showing through the back of the paper */
